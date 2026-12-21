@@ -4,9 +4,16 @@ import 'package:untitled1/services/user_services.dart';
 
 class UserProvider extends ChangeNotifier {
   Users? model;
+  String? error;
 
   Future<void> getUsers() async {
-    model = await UserServices.getData();
+    error = null;
+    notifyListeners();
+    try {
+      model = await UserServices.getData();
+    } catch (e) {
+      error = "can't load the users, check the internet";
+    }
     notifyListeners();
   }
 }

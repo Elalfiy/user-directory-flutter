@@ -19,9 +19,21 @@ class Homepage extends StatelessWidget {
 
         final listuser=value.model?.users;
 
+        if(value.error!=null){
+
+          return Center(
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                Text(value.error!),
+                TextButton(onPressed: ()=>value.getUsers(), child: Text("try again")),
+              ],
+            ),
+          );
+        }
+
         if(listuser==null){
 
-          value.getUsers();
           return Center(child:CircularProgressIndicator(),);
         }
         else{
