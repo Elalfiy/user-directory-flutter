@@ -1,5 +1,5 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:untitled1/models/user_model.dart';
+import 'package:user_directory/models/user_model.dart';
 
 void main() {
   test('read users from randomuser json', () {
